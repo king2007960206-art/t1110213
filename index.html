@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘塔羅占卜 | Mystic Tarot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 背景星空或魔法陣特效 -->
+        <div class="mystic-background"></div>
+        
+        <header>
+            <h1 class="glow-text">神秘塔羅占卜</h1>
+            <p class="subtitle">探索過去，洞悉現在，預見未來</p>
+        </header>
+        
+        <main>
+            <!-- 步驟 1: 輸入問題 -->
+            <section id="step-question" class="step active fade-in">
+                <h2>請在心中默念您的問題，並寫在下方</h2>
+                <div class="input-group">
+                    <input type="text" id="user-question" placeholder="例如：我的工作未來發展如何？">
+                </div>
+                <button id="btn-next-spread" class="mystic-btn">探索未知</button>
+            </section>
+
+            <!-- 步驟 2: 選擇牌陣 -->
+            <section id="step-spread" class="step hidden fade-in">
+                <h2>為您的問題選擇適合的牌陣</h2>
+                <div class="spread-options">
+                    <div class="spread-card" data-spread="1">
+                        <div class="spread-icon">✧</div>
+                        <h3>單張牌占卜</h3>
+                        <p>適合：簡單的「是/否」問題，或是每天的運勢建議。</p>
+                        <span class="card-count">抽取 1 張牌</span>
+                    </div>
+                    <div class="spread-card" data-spread="3">
+                        <div class="spread-icon">△</div>
+                        <h3>時間之流</h3>
+                        <p>適合：了解事情的來龍去脈與未來發展。</p>
+                        <span class="card-count">抽取 3 張牌 (過去、現在、未來)</span>
+                    </div>
+                    <div class="spread-card" data-spread="5">
+                        <div class="spread-icon">⬠</div>
+                        <h3>聖三角擴展</h3>
+                        <p>適合：深入分析狀況、挑戰與建議。</p>
+                        <span class="card-count">抽取 5 張牌</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步驟 3: 抽牌 -->
+            <section id="step-draw" class="step hidden fade-in">
+                <h2 id="draw-instruction">請憑直覺抽取 <span id="cards-to-draw-count" class="highlight">0</span> 張牌</h2>
+                <div class="draw-status">已選擇：<span id="selected-count">0</span> / <span id="total-to-draw">0</span></div>
+                <div id="deck-container" class="deck">
+                    <!-- 卡牌背面透過 JS 生成 -->
+                </div>
+                <button id="btn-reveal" class="mystic-btn hidden">開始解牌</button>
+            </section>
+
+            <!-- 步驟 4: 解牌結果 -->
+            <section id="step-result" class="step hidden fade-in">
+                <h2>星象為您揭示的結果</h2>
+                <div class="question-display">
+                    你的問題：<span id="display-question"></span>
+                </div>
+                <div id="spread-result-container" class="result-layout">
+                    <!-- 抽出的牌與位置透過 JS 生成 -->
+                </div>
+                <div class="reading-interpretation" id="reading-content">
+                    <h3>綜合指引</h3>
+                    <div id="comprehensive-reading" class="reading-text"></div>
+                </div>
+                <button id="btn-restart" class="mystic-btn">重新占卜</button>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 Mystic Tarot. 願星辰指引你的道路。</p>
+        </footer>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
